@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>2D Collision Detection</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #111; }
+  canvas { display: block; }
+
+  #ui {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(20, 20, 20, 0.85);
+    padding: 12px 14px;
+    border-radius: 12px;
+    color: #fff;
+    font-family: sans-serif;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    backdrop-filter: blur(6px);
+  }
+
+  #ui label {
+    display: block;
+    font-size: 13px;
+    margin-top: 8px;
+    margin-bottom: 2px;
+  }
+
+  #ui input {
+    width: 120px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    background: #222;
+    color: #fff;
+  }
+
+  #applyBtn {
+    margin-top: 10px;
+    width: 100%;
+    padding: 6px;
+    border: none;
+    border-radius: 8px;
+    background: #4fc3f7;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  #applyBtn:hover {
+    background: #29b6f6;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div id="ui">
+  <label id="fpsLabel">FPS:</label>
+  <label>Размер фигур (радиус)</label>
+  <input type="number" id="sizeInput" min="10" max="150" value="10">
+
+  <label>Количество фигур</label>
+  <input type="number" id="countInput" min="1" max="200" value="100">
+
+  <label>Макс. скорость</label>
+  <input type="number" id="speedInput" min="0.1" max="10" step="0.1" value="2">
+
+  
+
+  <button id="applyBtn">Применить</button>
+  <script>
+    let uiVisible = true;
+    const uiPanel = document.getElementById("ui");
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "h" || e.key === "H" || e.key === "р" || e.key === "Р") {
+        uiVisible = !uiVisible;
+        uiPanel.style.display = uiVisible ? "block" : "none";
+      }
+    });
+  </script>
+</div>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
